@@ -51,19 +51,24 @@ const EASE = [0.16, 1, 0.3, 1];
 
 const THEMES = [
   {
-    id: 'ember',
-    label: 'Ember',
-    swatch: 'linear-gradient(135deg, #1b1411 0 50%, #ff8a4c 50% 100%)',
+    id: 'aurora',
+    label: 'Aurora',
+    swatch: 'conic-gradient(from 210deg, #9b8cff, #5be7ee, #c9ff7a, #ff7eb6, #9b8cff)',
   },
   {
-    id: 'paper',
-    label: 'Paper',
-    swatch: 'linear-gradient(135deg, #f3f0e8 0 50%, #2148f5 50% 100%)',
+    id: 'sunset',
+    label: 'Sunset',
+    swatch: 'conic-gradient(from 210deg, #ff6b6b, #ffb347, #ffe37a, #b58cff, #ff6b6b)',
   },
   {
-    id: 'midnight',
-    label: 'Midnight',
-    swatch: 'linear-gradient(135deg, #0d1429 0 50%, #62e6df 50% 100%)',
+    id: 'prism',
+    label: 'Prism',
+    swatch: 'conic-gradient(from 210deg, #7b61ff, #ff6b9d, #ffb84d, #2dd4bf, #7b61ff)',
+  },
+  {
+    id: 'lagoon',
+    label: 'Lagoon',
+    swatch: 'conic-gradient(from 210deg, #2dd4bf, #7dd3fc, #fde047, #5eead4, #2dd4bf)',
   },
 ];
 
@@ -1336,9 +1341,9 @@ export default function App() {
   const [theme, setTheme] = useState(() => {
     try {
       const saved = localStorage.getItem('sb-theme');
-      return THEMES.some((item) => item.id === saved) ? saved : 'ember';
+      return THEMES.some((item) => item.id === saved) ? saved : 'aurora';
     } catch {
-      return 'ember';
+      return 'aurora';
     }
   });
 

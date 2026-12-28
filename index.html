@@ -14,9 +14,9 @@
         try {
           var saved = localStorage.getItem('sb-theme');
           document.documentElement.dataset.theme =
-            ['ember', 'paper', 'midnight'].indexOf(saved) > -1 ? saved : 'ember';
+            ['aurora', 'sunset', 'prism', 'lagoon'].indexOf(saved) > -1 ? saved : 'aurora';
         } catch (error) {
-          document.documentElement.dataset.theme = 'ember';
+          document.documentElement.dataset.theme = 'aurora';
         }
       })();
     </script>
