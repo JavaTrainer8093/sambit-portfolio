@@ -49,6 +49,24 @@ import {
 
 const EASE = [0.16, 1, 0.3, 1];
 
+const THEMES = [
+  {
+    id: 'ember',
+    label: 'Ember',
+    swatch: 'linear-gradient(135deg, #1b1411 0 50%, #ff8a4c 50% 100%)',
+  },
+  {
+    id: 'paper',
+    label: 'Paper',
+    swatch: 'linear-gradient(135deg, #f3f0e8 0 50%, #2148f5 50% 100%)',
+  },
+  {
+    id: 'midnight',
+    label: 'Midnight',
+    swatch: 'linear-gradient(135deg, #0d1429 0 50%, #62e6df 50% 100%)',
+  },
+];
+
 function GithubMark({ size = 18 }) {
   return (
     <svg
@@ -139,7 +157,7 @@ function ScrollProgress() {
 /*                                  Navigation                                */
 /* -------------------------------------------------------------------------- */
 
-function Header({ active, menuOpen, setMenuOpen }) {
+function Header({ active, menuOpen, setMenuOpen, theme, onThemeChange }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -189,6 +207,21 @@ function Header({ active, menuOpen, setMenuOpen }) {
         </nav>
 
         <div className="header-actions">
+          <div className="theme-switch" role="group" aria-label="Color theme">
+            {THEMES.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className={`theme-dot ${theme === item.id ? 'is-active' : ''}`}
+                aria-label={`Switch to ${item.label} theme`}
+                aria-pressed={theme === item.id}
+                title={`${item.label} theme`}
+                onClick={() => onThemeChange(item.id)}
+              >
+                <span style={{ background: item.swatch }} />
+              </button>
+            ))}
+          </div>
           <a href="#contact" className="header-cta">
             Let&apos;s talk
             <ArrowUpRight size={15} strokeWidth={2} />
@@ -1298,8 +1331,25 @@ function Contact() {
 /* -------------------------------------------------------------------------- */
 
 export default function App() {
-  const [active, setActive] = useState('about');
+  const [active, setActive] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
+  const [theme, setTheme] = useState(() => {
+    try {
+      const saved = localStorage.getItem('sb-theme');
+      return THEMES.some((item) => item.id === saved) ? saved : 'ember';
+    } catch {
+      return 'ember';
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem('sb-theme', theme);
+    } catch {
+      /* Private mode can block storage; the chosen theme still applies for this visit. */
+    }
+  }, [theme]);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : '';
@@ -1323,15 +1373,30 @@ export default function App() {
       { rootMargin: '-40% 0px -55% 0px', threshold: 0 },
     );
 
+    const clearInHero = () => {
+      if (window.scrollY < window.innerHeight * 0.55) setActive('');
+    };
+
     sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    clearInHero();
+    window.addEventListener('scroll', clearInHero, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', clearInHero);
+    };
   }, []);
 
   return (
     <>
       <ScrollProgress />
       <div className="site">
-        <Header active={active} menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
+        <Header
+          active={active}
+          menuOpen={menuOpen}
+          setMenuOpen={setMenuOpen}
+          theme={theme}
+          onThemeChange={setTheme}
+        />
 
         <main>
           <Hero />

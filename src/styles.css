@@ -4045,3 +4045,323 @@ body::after {
   background: rgba(242, 238, 228, 0.032);
 }
 
+/* -------------------------------------------------------------------------- */
+/*                               Theme switcher                               */
+/* -------------------------------------------------------------------------- */
+
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(var(--ink-rgb), 0.035);
+}
+
+.theme-dot {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid rgba(128, 128, 128, 0.38);
+  border-radius: 50%;
+  transition:
+    transform 0.3s var(--ease),
+    box-shadow 0.3s ease;
+}
+
+.theme-dot span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.theme-dot:hover {
+  transform: scale(1.14);
+}
+
+.theme-dot.is-active {
+  box-shadow:
+    0 0 0 2px var(--ink),
+    0 0 0 3.5px var(--lime);
+}
+
+/* -------------------------------------------------------------------------- */
+/*                             Theme: Ember (default)                          */
+/* -------------------------------------------------------------------------- */
+
+[data-theme='ember'] {
+  color-scheme: dark;
+  --ink: #16110f;
+  --ink-2: #1d1714;
+  --ink-3: #251d19;
+  --ink-4: #2d231e;
+  --cream: #f7f0e7;
+  --cream-soft: #ded3c7;
+  --muted: #a79b90;
+  --muted-2: #84786d;
+  --lime: #ff8a4c;
+  --lime-soft: #ffc39e;
+  --orange: #ffd166;
+  --line: rgba(247, 240, 231, 0.13);
+  --line-soft: rgba(247, 240, 231, 0.075);
+  --line-lime: rgba(255, 138, 76, 0.28);
+  --ink-rgb: 247, 240, 231;
+  --accent-rgb: 255, 138, 76;
+  --accent-2-rgb: 255, 209, 102;
+}
+
+[data-theme='ember'] body::after {
+  opacity: 0.04;
+  mix-blend-mode: screen;
+}
+
+[data-theme='ember'] ::-webkit-scrollbar-thumb {
+  background: #4b372d;
+  border-color: var(--ink);
+}
+
+[data-theme='ember'] ::-webkit-scrollbar-thumb:hover {
+  background: #684b3c;
+}
+
+[data-theme='ember'] .site-header::before {
+  background: rgba(22, 17, 15, 0.84);
+}
+
+[data-theme='ember'] .menu-toggle {
+  background: rgba(37, 29, 25, 0.72);
+}
+
+[data-theme='ember'] .btn-primary:hover {
+  background: #ffa26e;
+}
+
+[data-theme='ember'] .hero {
+  background: linear-gradient(180deg, #1c1512 0%, var(--ink) 74%);
+}
+
+[data-theme='ember'] .portrait-frame {
+  background: linear-gradient(150deg, #3a2a22, #1d1714);
+  box-shadow:
+    0 34px 80px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset,
+    0 0 70px rgba(var(--accent-rgb), 0.14);
+}
+
+[data-theme='ember'] .portrait-caption span {
+  color: #ffd8c0;
+}
+
+[data-theme='ember'] .portrait-fallback {
+  background:
+    radial-gradient(circle at 50% 36%, rgba(var(--accent-rgb), 0.22), transparent 46%),
+    linear-gradient(160deg, #33251e 0%, #1d1613 58%, #15100e 100%);
+}
+
+[data-theme='ember'] .rotating-seal {
+  background: rgba(22, 17, 15, 0.84);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme='ember'] .float-card {
+  background: rgba(37, 29, 25, 0.9);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme='ember'] .float-chip span {
+  border-right-color: rgba(22, 17, 15, 0.2);
+}
+
+[data-theme='ember'] .exp-card:hover,
+[data-theme='ember'] .milestone-card:hover,
+[data-theme='ember'] .skill-card:hover {
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.26);
+}
+
+[data-theme='ember'] .genai-panel {
+  background:
+    radial-gradient(circle at 0% 0%, rgba(var(--accent-rgb), 0.15), transparent 42%),
+    linear-gradient(135deg, rgba(var(--accent-rgb), 0.08), rgba(37, 29, 25, 0.95) 44%, #1d1714);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+[data-theme='ember'] .genai-tags span {
+  background: rgba(0, 0, 0, 0.24);
+}
+
+[data-theme='ember'] .contact-card {
+  background: rgba(37, 29, 25, 0.8);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme='ember'] .browser {
+  --lime: #ffb07d;
+  --lime-soft: #ffd0b0;
+  --line-lime: rgba(255, 176, 125, 0.28);
+  --accent-rgb: 255, 150, 96;
+  --accent-2-rgb: 255, 209, 102;
+  background: #130e0c;
+  box-shadow:
+    0 30px 76px rgba(0, 0, 0, 0.42),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+}
+
+[data-theme='ember'] .browser-chrome {
+  background: #1c1512;
+}
+
+[data-theme='ember'] .browser-url {
+  background: rgba(5, 3, 2, 0.6);
+}
+
+[data-theme='ember'] .mock-sidebar {
+  background: rgba(5, 3, 2, 0.3);
+}
+
+[data-theme='ember'] .mock-stats > div,
+[data-theme='ember'] .mock-card {
+  background: rgba(247, 240, 231, 0.032);
+}
+
+/* -------------------------------------------------------------------------- */
+/*                                Theme: Midnight                             */
+/* -------------------------------------------------------------------------- */
+
+[data-theme='midnight'] {
+  color-scheme: dark;
+  --ink: #0a0f1f;
+  --ink-2: #0e1428;
+  --ink-3: #131b33;
+  --ink-4: #1a2340;
+  --cream: #eef2fb;
+  --cream-soft: #ccd5e8;
+  --muted: #8f9bb5;
+  --muted-2: #6a7690;
+  --lime: #62e6df;
+  --lime-soft: #b9fff9;
+  --orange: #ffb86b;
+  --line: rgba(238, 242, 251, 0.13);
+  --line-soft: rgba(238, 242, 251, 0.075);
+  --line-lime: rgba(98, 230, 223, 0.28);
+  --ink-rgb: 238, 242, 251;
+  --accent-rgb: 98, 230, 223;
+  --accent-2-rgb: 255, 184, 107;
+}
+
+[data-theme='midnight'] body::after {
+  opacity: 0.035;
+  mix-blend-mode: screen;
+}
+
+[data-theme='midnight'] ::-webkit-scrollbar-thumb {
+  background: #263457;
+  border-color: var(--ink);
+}
+
+[data-theme='midnight'] ::-webkit-scrollbar-thumb:hover {
+  background: #34456f;
+}
+
+[data-theme='midnight'] .site-header::before {
+  background: rgba(10, 15, 31, 0.84);
+}
+
+[data-theme='midnight'] .menu-toggle {
+  background: rgba(19, 27, 51, 0.72);
+}
+
+[data-theme='midnight'] .btn-primary:hover {
+  background: #8df1ec;
+}
+
+[data-theme='midnight'] .hero {
+  background: linear-gradient(180deg, #101830 0%, var(--ink) 74%);
+}
+
+[data-theme='midnight'] .portrait-frame {
+  background: linear-gradient(150deg, #1c3150, #0e1428);
+  box-shadow:
+    0 34px 80px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset,
+    0 0 70px rgba(var(--accent-rgb), 0.14);
+}
+
+[data-theme='midnight'] .portrait-caption span {
+  color: #c9fffb;
+}
+
+[data-theme='midnight'] .portrait-fallback {
+  background:
+    radial-gradient(circle at 50% 36%, rgba(var(--accent-rgb), 0.2), transparent 46%),
+    linear-gradient(160deg, #16294a 0%, #0e1730 58%, #0a0f1f 100%);
+}
+
+[data-theme='midnight'] .rotating-seal {
+  background: rgba(11, 16, 32, 0.84);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42);
+}
+
+[data-theme='midnight'] .float-card {
+  background: rgba(19, 27, 51, 0.9);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.36);
+}
+
+[data-theme='midnight'] .float-chip span {
+  border-right-color: rgba(10, 15, 31, 0.22);
+}
+
+[data-theme='midnight'] .exp-card:hover,
+[data-theme='midnight'] .milestone-card:hover,
+[data-theme='midnight'] .skill-card:hover {
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+}
+
+[data-theme='midnight'] .genai-panel {
+  background:
+    radial-gradient(circle at 0% 0%, rgba(var(--accent-rgb), 0.14), transparent 42%),
+    linear-gradient(135deg, rgba(var(--accent-rgb), 0.07), rgba(19, 27, 51, 0.95) 44%, #0e1428);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+[data-theme='midnight'] .genai-tags span {
+  background: rgba(0, 0, 0, 0.22);
+}
+
+[data-theme='midnight'] .contact-card {
+  background: rgba(19, 27, 51, 0.8);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme='midnight'] .browser {
+  --lime: #8fe9ff;
+  --lime-soft: #c4f3ff;
+  --line-lime: rgba(143, 233, 255, 0.28);
+  --accent-rgb: 112, 205, 255;
+  --accent-2-rgb: 255, 184, 107;
+  background: #0b1122;
+  box-shadow:
+    0 30px 76px rgba(0, 0, 0, 0.42),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+}
+
+[data-theme='midnight'] .browser-chrome {
+  background: #121b33;
+}
+
+[data-theme='midnight'] .browser-url {
+  background: rgba(3, 6, 14, 0.62);
+}
+
+[data-theme='midnight'] .mock-sidebar {
+  background: rgba(3, 6, 14, 0.32);
+}
+
+[data-theme='midnight'] .mock-stats > div,
+[data-theme='midnight'] .mock-card {
+  background: rgba(238, 242, 251, 0.032);
+}
+

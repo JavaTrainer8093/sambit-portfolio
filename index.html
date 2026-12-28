@@ -9,6 +9,17 @@
       content="Portfolio of Sambit Kumar Baral — Java Full Stack Developer and Gen AI enthusiast with 5.1+ years of experience building scalable enterprise applications."
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('sb-theme');
+          document.documentElement.dataset.theme =
+            ['ember', 'paper', 'midnight'].indexOf(saved) > -1 ? saved : 'ember';
+        } catch (error) {
+          document.documentElement.dataset.theme = 'ember';
+        }
+      })();
+    </script>
     <title>Sambit Kumar Baral — Java Full Stack Developer</title>
   </head>
   <body>
